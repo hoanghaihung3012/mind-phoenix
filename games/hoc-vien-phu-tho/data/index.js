@@ -39,7 +39,9 @@ export const shop = {
     }
   ],
   bagColors: [
-    { id: "red", name: "Đỏ", color: "#e4572e", price: 0 },
+    { id: "red", name: "Đỏ", color: "#dc2626", price: 0 },
+    { id: "yellow", name: "Vàng", color: "#f59e0b", price: 0 },
+    { id: "red_yellow", name: "Đỏ Vàng", color: "#dc2626", price: 0 },
     { id: "blue", name: "Xanh dương", color: "#3a7bd5", price: 0 },
     { id: "green", name: "Xanh lá", color: "#2fa56b", price: 0 },
     { id: "purple", name: "Tím", color: "#8e5bd0", price: 40 },

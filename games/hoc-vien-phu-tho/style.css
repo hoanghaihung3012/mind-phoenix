@@ -1088,6 +1088,17 @@ body {
   margin-bottom: 0;
 }
 
+.custom-section.custom-name-section {
+  background: #ffffff;
+  border: 2px solid #38bdf8;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.12);
+}
+
+.custom-section.custom-name-section .section-label {
+  color: #0284c7;
+  font-size: 14.5px;
+}
+
 .section-label {
   font-weight: 800;
   font-size: 13.5px;
@@ -2307,6 +2318,15 @@ body {
     padding: 6px 16px;
   }
 }
+
+/* Ẩn hoàn toàn nút chat của web client trên màn hình game vì game đã tích hợp chat riêng */
+.mp-chat-launcher,
+.mp-chat-window {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 
 
 

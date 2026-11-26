@@ -127,11 +127,12 @@ export const CUSTOMIZATION_OPTIONS = {
     }
   ],
   bagColors: [
-    { id: 'red', label: 'Balo Đỏ', color: '#e4572e' },
+    { id: 'red', label: 'Balo Đỏ', color: '#dc2626' },
+    { id: 'yellow', label: 'Balo Vàng', color: '#f59e0b' },
+    { id: 'red_yellow', label: 'Balo Đỏ Vàng', color: '#dc2626' },
     { id: 'blue', label: 'Balo Xanh Dương', color: '#3a7bd5' },
     { id: 'green', label: 'Balo Xanh Lá', color: '#2fa56b' },
     { id: 'purple', label: 'Balo Tím', color: '#8e5bd0' },
-    { id: 'yellow', label: 'Balo Vàng', color: '#f59e0b' },
     { id: 'pink', label: 'Balo Hồng', color: '#ec4899' },
   ],
   accessories: [

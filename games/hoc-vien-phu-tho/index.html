@@ -10,7 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="../../shared/analytics/analytics.mjs"></script>
-  <script type="module" src="../../shared/chat/chat.mjs"></script>
 </head>
 <body>
 
@@ -132,7 +131,25 @@
 
         <!-- Cột Phải: Lựa Chọn Trang Phục & Thuộc Tính -->
         <div class="custom-options-col">
-          <!-- MỤC 1: TRANG PHỤC (Top priority!) -->
+          <!-- MỤC 1: ĐẶT TÊN NHÂN VẬT & TRƯỜNG HỌC (Top priority!) -->
+          <div class="form-group custom-section custom-name-section">
+            <label class="section-label" for="customName">🏷️ Đặt tên nhân vật / Nickname</label>
+            <input type="text" id="customName" class="form-control" placeholder="Nhập tên của bạn...">
+          </div>
+          <div class="form-group custom-section">
+            <label class="section-label" for="customSchool">🏫 Trường tiểu học</label>
+            <select id="customSchool" class="form-control">
+              <option value="TH Phú Thọ">Trường Tiểu Học Phú Thọ</option>
+              <option value="TH Chu Văn An">Trường Tiểu Học Chu Văn An</option>
+              <option value="TH Lê Quý Đôn">Trường Tiểu Học Lê Quý Đôn</option>
+              <option value="TH Kim Đồng">Trường Tiểu Học Kim Đồng</option>
+              <option value="TH Nguyễn Bỉnh Khiêm">Trường TH Nguyễn Bỉnh Khiêm</option>
+              <option value="TH Võ Thị Sáu">Trường TH Võ Thị Sáu</option>
+              <option value="Trường Bạn Khác">Trường Bạn Khác</option>
+            </select>
+          </div>
+
+          <!-- MỤC 2: TRANG PHỤC -->
           <div class="form-group custom-section">
             <label class="section-label">👗 Chọn Trang Phục (Outfits)</label>
             <div class="choice-grid outfit-picker-grid" id="customOutfitGrid">
@@ -189,11 +206,12 @@
           <div class="form-group custom-section">
             <label class="section-label">Màu Balo 3D</label>
             <div class="choice-grid">
+              <label class="choice-item"><input type="radio" name="custom_bagColor" value="red"> <span class="color-dot" style="background:#dc2626;"></span> Balo Đỏ</label>
+              <label class="choice-item"><input type="radio" name="custom_bagColor" value="yellow"> <span class="color-dot" style="background:#f59e0b;"></span> Balo Vàng</label>
+              <label class="choice-item"><input type="radio" name="custom_bagColor" value="red_yellow"> <span class="color-dot" style="background:linear-gradient(135deg, #dc2626 50%, #f59e0b 50%);"></span> Balo Đỏ Vàng</label>
               <label class="choice-item"><input type="radio" name="custom_bagColor" value="blue" checked> <span class="color-dot" style="background:#3a7bd5;"></span> Balo Xanh</label>
-              <label class="choice-item"><input type="radio" name="custom_bagColor" value="red"> <span class="color-dot" style="background:#e4572e;"></span> Balo Đỏ</label>
               <label class="choice-item"><input type="radio" name="custom_bagColor" value="green"> <span class="color-dot" style="background:#2fa56b;"></span> Balo Xanh Lá</label>
               <label class="choice-item"><input type="radio" name="custom_bagColor" value="purple"> <span class="color-dot" style="background:#8e5bd0;"></span> Balo Tím</label>
-              <label class="choice-item"><input type="radio" name="custom_bagColor" value="yellow"> <span class="color-dot" style="background:#f59e0b;"></span> Balo Vàng</label>
               <label class="choice-item"><input type="radio" name="custom_bagColor" value="pink"> <span class="color-dot" style="background:#ec4899;"></span> Balo Hồng</label>
             </div>
           </div>
@@ -207,24 +225,6 @@
               <label class="choice-item"><input type="radio" name="custom_accessory" value="headband"> 🎗️ Băng đô thể thao</label>
               <label class="choice-item"><input type="radio" name="custom_accessory" value="none"> Không phụ kiện</label>
             </div>
-          </div>
-
-          <!-- MỤC 8: Tên & Trường học -->
-          <div class="form-group custom-section">
-            <label class="section-label">Tên nhân vật / Nickname</label>
-            <input type="text" id="customName" class="form-control" placeholder="Nhập tên của bạn...">
-          </div>
-          <div class="form-group custom-section">
-            <label class="section-label">Trường tiểu học</label>
-            <select id="customSchool" class="form-control">
-              <option value="TH Phú Thọ">Trường Tiểu Học Phú Thọ</option>
-              <option value="TH Chu Văn An">Trường Tiểu Học Chu Văn An</option>
-              <option value="TH Lê Quý Đôn">Trường Tiểu Học Lê Quý Đôn</option>
-              <option value="TH Kim Đồng">Trường Tiểu Học Kim Đồng</option>
-              <option value="TH Nguyễn Bỉnh Khiêm">Trường TH Nguyễn Bỉnh Khiêm</option>
-              <option value="TH Võ Thị Sáu">Trường TH Võ Thị Sáu</option>
-              <option value="Trường Bạn Khác">Trường Bạn Khác</option>
-            </select>
           </div>
         </div>
       </div>

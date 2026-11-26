@@ -220,6 +220,10 @@ export class BasketballMinigame {
     this.ball.touchedRim = false;
     this.ball.scored = false;
     this.ball.bounces = 0;
+    if (this.shotSafetyTimer) {
+      clearTimeout(this.shotSafetyTimer);
+      this.shotSafetyTimer = null;
+    }
   }
 
   shootTowards(targetX, targetY) {
@@ -256,6 +260,13 @@ export class BasketballMinigame {
     this.shots++;
     this.updateUI();
 
+    if (this.shotSafetyTimer) clearTimeout(this.shotSafetyTimer);
+    this.shotSafetyTimer = setTimeout(() => {
+      if (this.ball.state !== 'ready' && !this.roundComplete) {
+        this.handleShotEnd();
+      }
+    }, 3500);
+
     if (this.sound && typeof this.sound.playBasketballShoot === 'function') {
       this.sound.playBasketballShoot();
     } else if (this.sound && typeof this.sound.playClick === 'function') {
@@ -279,6 +290,10 @@ export class BasketballMinigame {
     if (this.nextShotTimer) {
       clearTimeout(this.nextShotTimer);
       this.nextShotTimer = null;
+    }
+    if (this.shotSafetyTimer) {
+      clearTimeout(this.shotSafetyTimer);
+      this.shotSafetyTimer = null;
     }
   }
 
@@ -307,7 +322,7 @@ export class BasketballMinigame {
     const h = this.hoop;
     const g = 720; // Trọng lực (px/s²)
 
-    if (b.state === 'flying' || b.state === 'bouncing') {
+    if (b.state === 'flying' || b.state === 'bouncing' || b.state === 'scored') {
       b.x += b.vx * dt;
       b.y += b.vy * dt;
       b.vy += g * dt;
@@ -370,7 +385,7 @@ export class BasketballMinigame {
       const floorY = 405;
       if (b.y + b.r >= floorY) {
         b.y = floorY - b.r;
-        b.vy = -b.vy * 0.58;
+        b.vy = -b.vy * 0.55;
         b.vx = b.vx * 0.75;
         b.rotSpeed *= 0.7;
         b.bounces++;
@@ -379,7 +394,12 @@ export class BasketballMinigame {
           this.triggerBounceSound();
         }
 
-        if (b.bounces >= 3 || Math.abs(b.vy) < 40) {
+        // Nếu bóng đã vào rổ và chạm sàn rơi xuống, hoặc ném trượt nảy xong
+        if (b.scored) {
+          if (b.bounces >= 1 || Math.abs(b.vy) < 60) {
+            this.handleShotEnd();
+          }
+        } else if (b.bounces >= 3 || Math.abs(b.vy) < 40) {
           // Bóng đã dừng hẳn
           this.handleShotEnd();
         }
@@ -392,6 +412,11 @@ export class BasketballMinigame {
       } else if (b.x + b.r > this.width - 15) {
         b.x = this.width - 15 - b.r;
         b.vx = -b.vx * 0.6;
+      }
+
+      // Bóng rơi quá sâu hoặc bay ra khỏi khung nhìn
+      if (b.y > 540 || b.x < -80 || b.x > this.width + 80) {
+        this.handleShotEnd();
       }
     }
 
@@ -428,6 +453,9 @@ export class BasketballMinigame {
   handleScore(ball) {
     ball.scored = true;
     ball.state = 'scored';
+    // Hãm vận tốc ngang và duy trì vận tốc rơi để bóng chui thẳng qua lưới rổ xuống sân
+    ball.vx *= 0.25;
+    ball.vy = Math.max(ball.vy * 0.7, 180);
 
     // Lưới rổ rung lên bồng bềnh
     this.hoop.netTension = 1.0;
@@ -465,6 +493,11 @@ export class BasketballMinigame {
   handleShotEnd() {
     if (this.ball.state === 'ready') return;
 
+    if (this.shotSafetyTimer) {
+      clearTimeout(this.shotSafetyTimer);
+      this.shotSafetyTimer = null;
+    }
+
     if (!this.ball.scored) {
       // Ném trượt
       this.streak = 0;
@@ -473,16 +506,18 @@ export class BasketballMinigame {
 
     // Kiểm tra kết thúc round ở mode 10 lượt
     if (this.mode === 'challenge' && this.shots >= this.maxShots) {
+      if (this.nextShotTimer) clearTimeout(this.nextShotTimer);
       this.nextShotTimer = setTimeout(() => {
         this.finishRound();
       }, 700);
       return;
     }
 
-    // Chuẩn bị quả bóng tiếp theo
+    // Chuẩn bị quả bóng tiếp theo để người chơi ném tiếp
+    if (this.nextShotTimer) clearTimeout(this.nextShotTimer);
     this.nextShotTimer = setTimeout(() => {
       this.resetBall();
-    }, 550);
+    }, 450);
   }
 
   finishRound() {

@@ -35,7 +35,7 @@
           "@id": "https://mindphoenix.xyz/#organization",
           "name": "Mind Phoenix",
           "url": "https://mindphoenix.xyz/",
-          "description": "Mind Phoenix creates colorful 2D animated educational videos about math, coding, astronomy, and chemistry.",
+          "description": "Mind Phoenix creates colorful 2D animated educational videos about math, coding, astronomy, chemistry, and biology.",
           "logo": {
             "@type": "ImageObject",
             "url": "https://mindphoenix.xyz/assets/mascots/mind-phoenix-mascot.png",
@@ -46,14 +46,16 @@
             "https://youtube.com/@mindmathhh",
             "https://youtube.com/@minddevit",
             "https://youtube.com/@mindastroq",
-            "https://youtube.com/@mindchemistryp"
+            "https://youtube.com/@mindchemistryp",
+            "https://youtube.com/@MindBioPhoenix"
           ],
           "knowsAbout": [
             "2D animation",
             "mathematics",
             "computer science",
             "astronomy",
-            "chemistry"
+            "chemistry",
+            "biology"
           ]
         },
         {
@@ -133,6 +135,7 @@
     .toon.cmd { --hx: 22%; --hy: -16%; --hw: 50%; --hr: -6deg; }
     .toon.lambda { --hx: 31%; --hy: -20%; --hw: 34%; --hr: -14deg; }
     .toon.flask { --hx: 22%; --hy: -18%; --hw: 56%; --hr: -8deg; }
+    .toon.dna { --hx: 24%; --hy: -18%; --hw: 48%; --hr: -8deg; }
 
     /* ---------- Topbar ---------- */
     .topbar { position: fixed; z-index: 40; inset: 14px 0 auto; pointer-events: none; }
@@ -273,7 +276,10 @@
 
     /* ---------- Channels ---------- */
     .channels { padding: 130px 0 120px; }
-    .channel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+    .channel-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 1240px) {
+      .channel-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    }
     .channel { position: relative; display: flex; flex-direction: column; padding: 12px 12px 24px; border: var(--outline); border-radius: 30px; background: white; box-shadow: 0 8px 0 var(--ink); transition: transform .35s var(--pop), box-shadow .35s; }
     .channel:hover, .channel:focus-visible { transform: translateY(-10px) rotate(var(--tilt, -1.5deg)); box-shadow: 0 16px 0 var(--ink); }
     .channel:nth-child(even) { --tilt: 1.5deg; }
@@ -288,7 +294,7 @@
     .channel-visual .sparkle { position: absolute; z-index: 1; font-size: 20px; color: white; -webkit-text-stroke: 1.5px var(--ink); animation: twinkle 2.2s ease-in-out infinite; }
     .channel-ep { position: absolute; z-index: 2; top: 12px; left: 12px; padding: 5px 10px; border: 2px solid var(--ink); border-radius: 10px; background: white; font: 500 11px var(--mono); }
     .channel-body { padding: 20px 8px 0; flex: 1; display: flex; flex-direction: column; }
-    .channel h3 { font-size: 27px; }
+    .channel h3 { font-size: clamp(21px, 1.8vw, 27px); }
     .channel-host { margin: 6px 0 0; font: 600 14px var(--display); color: var(--berry-deep); }
     .channel p.desc { margin: 12px 0 0; color: var(--ink-soft); line-height: 1.6; flex: 1; }
     .channel-go { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 18px; padding: 10px 16px; border: 2.5px solid var(--ink); border-radius: 14px; background: var(--c1); font: 600 15px var(--display); box-shadow: 0 3px 0 var(--ink); transition: transform .2s var(--pop); }
@@ -563,6 +569,7 @@
         <div class="doodle parallax" style="top:52%;left:13%;--c:#bfeedd;--depth:-26;--d:9s;--dl:1s">&lt;/&gt;</div>
         <div class="doodle parallax" style="top:60%;right:12%;--c:#dcd2ff;--depth:-22;--d:8s;--dl:.5s">⚗</div>
         <div class="doodle parallax" style="top:34%;right:6%;--c:#ffdccb;--depth:-14;--d:10s;--dl:2s">π</div>
+        <div class="doodle parallax" style="top:44%;left:22%;--c:#d1fae5;--depth:-16;--d:8.5s;--dl:1.8s">🧬</div>
         <div class="doodle parallax" style="top:21%;left:21%;--c:#ffd98a;--depth:-10;--d:8.5s;--dl:1.6s">✶</div>
       </div>
       <div class="film-hud" aria-hidden="true">
@@ -623,8 +630,8 @@
 
     <div class="ribbon" aria-hidden="true">
       <div class="ribbon-track">
-        <span data-i18n="rib.0">Mathematics</span><span data-i18n="rib.1">Technology</span><span data-i18n="rib.2">Astronomy</span><span data-i18n="rib.3">Chemistry</span><span data-i18n="rib.4">Hand‑drawn 2D</span><span data-i18n="rib.5">Frame by frame</span><span data-i18n="rib.6">Made for curious minds</span>
-        <span data-i18n="rib.0">Mathematics</span><span data-i18n="rib.1">Technology</span><span data-i18n="rib.2">Astronomy</span><span data-i18n="rib.3">Chemistry</span><span data-i18n="rib.4">Hand‑drawn 2D</span><span data-i18n="rib.5">Frame by frame</span><span data-i18n="rib.6">Made for curious minds</span>
+        <span data-i18n="rib.0">Mathematics</span><span data-i18n="rib.1">Technology</span><span data-i18n="rib.2">Astronomy</span><span data-i18n="rib.3">Chemistry</span><span data-i18n="rib.bio">Biology</span><span data-i18n="rib.4">Hand‑drawn 2D</span><span data-i18n="rib.5">Frame by frame</span><span data-i18n="rib.6">Made for curious minds</span>
+        <span data-i18n="rib.0">Mathematics</span><span data-i18n="rib.1">Technology</span><span data-i18n="rib.2">Astronomy</span><span data-i18n="rib.3">Chemistry</span><span data-i18n="rib.bio">Biology</span><span data-i18n="rib.4">Hand‑drawn 2D</span><span data-i18n="rib.5">Frame by frame</span><span data-i18n="rib.6">Made for curious minds</span>
       </div>
     </div>
 
@@ -730,7 +737,7 @@
         <div class="section-head reveal">
           <div>
             <p class="kicker" data-i18n="ch.kicker">Meet the cast</p>
-            <h2 class="title" id="channels-title"><span data-i18n="ch.t1">Four hosts.</span> <span class="squiggle"><span data-i18n="ch.t2">Four worlds.</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 Q 25 2 50 12 T 100 12 T 150 12 T 198 12" fill="none" stroke="#ff8fa3" stroke-width="7" stroke-linecap="round"/></svg></span></h2>
+            <h2 class="title" id="channels-title"><span data-i18n="ch.t1">Five hosts.</span> <span class="squiggle"><span data-i18n="ch.t2">Five worlds.</span><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 Q 25 2 50 12 T 100 12 T 150 12 T 198 12" fill="none" stroke="#ff8fa3" stroke-width="7" stroke-linecap="round"/></svg></span></h2>
           </div>
           <p class="lead" data-i18n="ch.lead">Each channel has its own animated host and its own corner of the universe. Hover to say hi!</p>
         </div>
@@ -758,6 +765,12 @@
               <div class="toon flask" style="--w:44%"><svg class="hat" viewBox="0 0 120 92" aria-hidden="true"><use href="#santa-hat"/></svg><img src="assets/mascots/mindchemistry-flask-happy.webp" alt="Flask, the Mind Chemistry host" data-i18n-alt="c4.alt" width="399" height="520" loading="lazy"><img class="wow" src="assets/mascots/mindchemistry-flask-wow.webp" alt="" width="399" height="520" loading="lazy"></div>
             </div>
             <div class="channel-body"><h3>Mind Chemistry</h3><p class="channel-host" data-i18n="c4.host">⚗ Hosted by Flask</p><p class="desc" data-i18n="c4.desc">Fizzing reactions, curious materials and the surprising science all around us.</p><span class="channel-go" data-i18n="ch.watch">Watch ▶</span></div>
+          </a>
+          <a class="channel reveal" href="https://www.youtube.com/@MindBioPhoenix" target="_blank" rel="noopener noreferrer" style="--c1:#d1fae5;--c2:#ecfdf5;--rd:.4s;--dl:1.6s">
+            <div class="channel-visual"><span class="channel-ep">CH.05 · LIFE</span><span class="sparkle" style="top:22%;right:14%;animation-delay:1.8s" aria-hidden="true">✦</span>
+              <div class="toon dna" style="--w:44%"><svg class="hat" viewBox="0 0 120 92" aria-hidden="true"><use href="#santa-hat"/></svg><img src="assets/mascots/mindbio-dna-happy.svg" alt="DNA, the Mind Bio host" data-i18n-alt="c5.alt" width="360" height="460" loading="lazy"><img class="wow" src="assets/mascots/mindbio-dna-wow.svg" alt="" width="360" height="460" loading="lazy"></div>
+            </div>
+            <div class="channel-body"><h3>Mind Bio</h3><p class="channel-host" data-i18n="c5.host">🧬 Hosted by DNA</p><p class="desc" data-i18n="c5.desc">Living cells, genetics, DNA and the wondrous secrets of the natural world.</p><span class="channel-go" data-i18n="ch.watch">Watch ▶</span></div>
           </a>
         </div>
       </div>
@@ -793,7 +806,7 @@
       <div class="garland" id="garland" aria-hidden="true"></div>
       <p class="kicker reveal" style="justify-content:center" data-i18n="p.kicker">The Mind Phoenix spirit</p>
       <blockquote class="reveal" id="parade-title" data-i18n="p.quote">One bright idea can <em>light up</em> a whole world.</blockquote>
-      <p class="lead reveal" data-i18n="p.lead">Four hosts, one question at a time, marching through math, code, space and chemistry.</p>
+      <p class="lead reveal" data-i18n="p.lead">Five hosts, one question at a time, marching through math, code, space, chemistry and biology.</p>
       <div class="road" aria-hidden="true">
         <div class="march">
           <div class="flyer" style="--w:96px"><img src="assets/mascots/mind-phoenix-mascot.png" alt="" width="586" height="689" loading="lazy"></div>
@@ -803,6 +816,8 @@
           <div class="toon lambda" style="--w:180px"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/mindastro-lambda-happy.webp" alt="" width="697" height="520" loading="lazy"></div>
           <div class="gift" style="--c:#ffd98a"></div>
           <div class="toon flask" style="--w:108px"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/mindchemistry-flask-happy.webp" alt="" width="399" height="520" loading="lazy"></div>
+          <div class="gift" style="--c:#a7f3d0"></div>
+          <div class="toon dna" style="--w:100px"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/mindbio-dna-happy.svg" alt="" width="360" height="460" loading="lazy"></div>
         </div>
       </div>
     </section>
@@ -819,10 +834,11 @@
             <a class="btn" href="#channels"><span class="play" aria-hidden="true">▶</span> <span data-i18n="cta.btn">Pick a channel to watch</span></a>
           </div>
           <div class="cta-cast" aria-hidden="true">
-            <div class="toon lambda" style="--w:52%;--l:30%;--b:44%;--dl:.3s"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/mindastro-lambda-wow.webp" alt="" width="697" height="520" loading="lazy"></div>
-            <div class="toon sigma" style="--w:30%;--l:2%;--b:6%"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/mindmath-sigma-wow.webp" alt="" width="406" height="520" loading="lazy"></div>
-            <div class="toon cmd" style="--w:32%;--l:36%;--b:0%;--dl:.6s"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/minddev-cmd-wow.webp" alt="" width="459" height="520" loading="lazy"></div>
-            <div class="toon flask" style="--w:28%;--l:70%;--b:4%;--dl:.9s"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/mindchemistry-flask-wow.webp" alt="" width="399" height="520" loading="lazy"></div>
+            <div class="toon lambda" style="--w:50%;--l:28%;--b:44%;--dl:.3s"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/mindastro-lambda-wow.webp" alt="" width="697" height="520" loading="lazy"></div>
+            <div class="toon sigma" style="--w:28%;--l:1%;--b:6%"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/mindmath-sigma-wow.webp" alt="" width="406" height="520" loading="lazy"></div>
+            <div class="toon cmd" style="--w:30%;--l:30%;--b:0%;--dl:.6s"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/minddev-cmd-wow.webp" alt="" width="459" height="520" loading="lazy"></div>
+            <div class="toon flask" style="--w:26%;--l:60%;--b:4%;--dl:.9s"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/mindchemistry-flask-wow.webp" alt="" width="399" height="520" loading="lazy"></div>
+            <div class="toon dna" style="--w:25%;--l:80%;--b:8%;--dl:1.2s"><svg class="hat" viewBox="0 0 120 92"><use href="#santa-hat"/></svg><img src="assets/mascots/mindbio-dna-wow.svg" alt="" width="360" height="460" loading="lazy"></div>
           </div>
         </div>
         <section class="contact-card reveal" id="work-with-us" aria-labelledby="contact-title">
@@ -875,9 +891,9 @@
         'nav.contact': 'Liên hệ', 'nav.tools': '🛠 Công cụ', 'nav.games': '🎮 Trò chơi',
         'nav.privacy': 'Chính sách bảo mật', 'nav.terms': 'Điều khoản dịch vụ',
         'hero.tag': 'Kênh giáo dục hoạt hình 2D',
-        'hero.sub': 'Bài học hoạt hình về <b>toán, lập trình, vũ trụ &amp; hoá học</b>, vẽ và diễn hoạt từng khung hình để ý tưởng lớn trở nên dễ hiểu.',
+        'hero.sub': 'Bài học hoạt hình về <b>toán, lập trình, vũ trụ, hoá học &amp; sinh học</b>, vẽ và diễn hoạt từng khung hình để ý tưởng lớn trở nên dễ hiểu.',
         'hero.play': 'Xem showreel', 'hero.cast': 'Gặp dàn nhân vật ✨',
-        'rib.0': 'Toán học', 'rib.1': 'Công nghệ', 'rib.2': 'Thiên văn', 'rib.3': 'Hoá học', 'rib.4': 'Vẽ tay 2D', 'rib.5': 'Từng khung hình', 'rib.6': 'Cho những bộ óc tò mò',
+        'rib.0': 'Toán học', 'rib.1': 'Công nghệ', 'rib.2': 'Thiên văn', 'rib.3': 'Hoá học', 'rib.bio': 'Sinh học', 'rib.4': 'Vẽ tay 2D', 'rib.5': 'Từng khung hình', 'rib.6': 'Cho những bộ óc tò mò',
         'reel.kicker': 'Đang chiếu', 'reel.t1': 'Mỗi bài học là một', 'reel.t2': 'phim hoạt hình.',
         'reel.lead': 'Tụi mình biến những câu hỏi hóc búa thành các câu chuyện hoạt hình 2D ngắn và vui nhộn. Các host co giãn, nhún nhảy và thắc mắc thành tiếng, để kiến thức đọng lại thật lâu sau khi tập phim kết thúc.',
         'reel.p1': 'Nhân vật &amp; thế giới vẽ tay', 'reel.p2': 'Kịch bản kể chuyện, không slide nhàm chán', 'reel.p3': 'Kiến thức khoa học được kiểm chứng cho mọi lứa tuổi',
@@ -892,19 +908,20 @@
         's2.h': 'Viết câu chuyện', 's2.p': 'Nghiên cứu được biến thành kịch bản có nhân vật chính, cú twist và một pha gây cười.',
         's3.h': 'Vẽ storyboard', 's3.p': 'Từng nhịp truyện được phác thành khung tranh để ý tưởng hiểu ngay chỉ với một cái nhìn.',
         's4.h': 'Diễn hoạt 2D', 's4.p': 'Co giãn và canh nhịp thổi hồn vào nhân vật, và vào cả ý tưởng.',
-        'ch.kicker': 'Gặp dàn nhân vật', 'ch.t1': 'Bốn host.', 'ch.t2': 'Bốn thế giới.',
+        'ch.kicker': 'Gặp dàn nhân vật', 'ch.t1': 'Năm host.', 'ch.t2': 'Năm thế giới.',
         'ch.lead': 'Mỗi kênh có một host hoạt hình và một góc vũ trụ riêng. Rê chuột vào để chào nhé!',
         'ch.watch': 'Xem ▶',
         'c1.host': 'Σ Host: Sigma', 'c1.desc': 'Toán học vui nhộn, từ câu đố thông minh đến những quy luật ẩn trong từng bông tuyết.',
         'c2.host': '⌘ Host: Command', 'c2.desc': 'Lập trình, máy tính và những công nghệ thông minh đang lặng lẽ vận hành thế giới số.',
         'c3.host': 'Λ Host: Lambda', 'c3.desc': 'Du hành qua các hành tinh, thiên hà xa xôi và bí ẩn của bầu trời đêm.',
         'c4.host': '⚗ Host: Flask', 'c4.desc': 'Phản ứng sủi bọt, vật liệu kỳ lạ và khoa học bất ngờ ở quanh ta.',
-        'c1.alt': 'Sigma, host của Mind Math', 'c2.alt': 'Command, host của Mind Dev', 'c3.alt': 'Lambda, host của Mind Astro', 'c4.alt': 'Flask, host của Mind Chemistry',
+        'c5.host': '🧬 Host: DNA', 'c5.desc': 'Tế bào sống, gen di truyền, chuỗi xoắn DNA và những bí ẩn kỳ diệu của giới tự nhiên.',
+        'c1.alt': 'Sigma, host của Mind Math', 'c2.alt': 'Command, host của Mind Dev', 'c3.alt': 'Lambda, host của Mind Astro', 'c4.alt': 'Flask, host của Mind Chemistry', 'c5.alt': 'DNA, host của Mind Bio',
         'g.badge': 'Khách mời đặc biệt!', 'g.kicker': 'Khách mời đặc biệt', 'g.t1': 'Xin chào', 'g.t2': 'Phoenix!',
         'g.lead': 'Chú chim lửa nhỏ đứng sau cái tên Mind Phoenix cũng có kênh YouTube riêng. Bay qua chào bạn ấy một tiếng nhé!',
         'g.btn': 'Ghé kênh của Phoenix',
         'p.kicker': 'Tinh thần Mind Phoenix', 'p.quote': 'Một ý tưởng sáng có thể <em>thắp sáng</em> cả thế giới.',
-        'p.lead': 'Bốn host, từng câu hỏi một, cùng diễu hành qua toán học, lập trình, vũ trụ và hoá học.',
+        'p.lead': 'Năm host, từng câu hỏi một, cùng diễu hành qua toán học, lập trình, vũ trụ, hoá học và sinh học.',
         'cta.kicker': 'Pha một cốc ca cao', 'cta.title': 'Bắt đầu bằng một câu hỏi hay.',
         'cta.lead': 'Các tập hoạt hình mới lên sóng YouTube suốt mùa lễ hội. Chọn một host và bấm xem thôi.',
         'cta.btn': 'Chọn kênh để xem', 'f.tag': 'Giáo dục hoạt hình 2D',

@@ -70,6 +70,17 @@ export const BUILDING_SIGN_NAMES = {
   flower_garden: 'VƯỜN HOA PHÚ THỌ',
 };
 
+export const HAIR_STYLE_MAP = {
+  short: 0,
+  spiky: 1,
+  bob: 2,
+  twintail: 3,
+  ponytail: 4,
+  curly: 5,
+};
+
+export const HAIR_COLORS_LIST = ['#1f1f1f', '#4a2c11', '#7c3f1d', '#1e3a8a', '#b45309'];
+
 export const ARCADE_GAMES = [
   { id: 'apple-catch', title: 'Hứng Táo Vui Nhộn', icon: '🍎', category: 'action', badge: 'Phản xạ', desc: 'Di chuyển giỏ hứng táo chín mọng, né sâu bọ và giải đố nhanh!' },
   { id: 'breakout', title: 'Đập Gạch Vượt Ải', icon: '🧱', category: 'action', badge: 'Phản xạ', desc: 'Điều khiển thanh trượt đập vỡ các khối gạch tri thức thần kỳ!' },
@@ -815,12 +826,10 @@ class AcademyGame {
     const currentOutfitId = previewOutfitId || this.selectedOutfitId || this.player.outfit || 'default-student';
     const outfitDef = getOutfitDefinition(currentOutfitId);
 
-    const hairStyleMap = { short: 0, spiky: 1, bob: 2, ponytail: 2, twintail: 3, curly: 0 };
-    const hairStyle = hairStyleMap[hairVal] ?? (charVal === 'girl' ? 2 : 0);
+    const hairStyle = HAIR_STYLE_MAP[hairVal] ?? (charVal === 'girl' ? 4 : 0);
 
-    const hairColorsList = ['#1f1f1f', '#4a2c11', '#7c3f1d', '#1e3a8a', '#b45309'];
-    let hairColorIdx = hairColorsList.indexOf(hairColorVal);
-    if (hairColorIdx < 0) hairColorIdx = 0;
+    let hairColorIdx = HAIR_COLORS_LIST.indexOf(hairColorVal);
+    if (hairColorIdx < 0) hairColorIdx = typeof hairColorVal === 'number' ? hairColorVal : 0;
 
     const style = outfitDef ? {
       shirt: outfitDef.shirt,
@@ -972,6 +981,13 @@ class AcademyGame {
       const checked = document.querySelector(`input[name="custom_${prop}"]:checked`);
       if (checked) this.player[prop] = checked.value;
     });
+
+    const isGirl = this.player.character === 'girl';
+    this.player.hairStyle = HAIR_STYLE_MAP[this.player.hair] ?? (isGirl ? 4 : 0);
+    const colorIdx = HAIR_COLORS_LIST.indexOf(this.player.hairColor);
+    if (colorIdx >= 0) {
+      this.player.hairColor = colorIdx;
+    }
 
     if (this.selectedOutfitId) {
       this.player.outfit = this.selectedOutfitId;
@@ -1391,8 +1407,12 @@ class AcademyGame {
     }
 
     const isGirl = this.player.character === 'girl';
-    const hairStyle = typeof this.player.hairStyle === 'number' ? this.player.hairStyle : (isGirl ? 2 : 0);
-    const hairColor = typeof this.player.hairColor === 'number' ? this.player.hairColor : 0;
+    const hairStyle = typeof this.player.hairStyle === 'number'
+      ? this.player.hairStyle
+      : (HAIR_STYLE_MAP[this.player.hair] ?? (isGirl ? 4 : 0));
+    const hairColor = typeof this.player.hairColor === 'number'
+      ? this.player.hairColor
+      : (typeof this.player.hairColor === 'string' ? Math.max(0, HAIR_COLORS_LIST.indexOf(this.player.hairColor)) : 0);
     const bagColor = this.player.bagColor || 'red';
     const shoeColor = this.player.shoeColor || 'white';
     const style = outfitDef ? {
@@ -2802,12 +2822,24 @@ class AcademyGame {
     const phase = char.animFrame || (performance.now() * 0.0125);
     const t = performance.now() / 1000;
 
-    const hairStyle = typeof char.hairStyle === 'number' ? char.hairStyle : (isGirl ? 2 : 0);
-    const hairColor = typeof char.hairColor === 'number' ? char.hairColor : 0;
+    const hairStyle = typeof char.hairStyle === 'number'
+      ? char.hairStyle
+      : (HAIR_STYLE_MAP[char.hair] ?? (isGirl ? 4 : 0));
+    const hairColor = typeof char.hairColor === 'number'
+      ? char.hairColor
+      : (typeof char.hairColor === 'string' ? Math.max(0, HAIR_COLORS_LIST.indexOf(char.hairColor)) : 0);
     const bagColor = char.bagColor || 'red';
     const shoeColor = char.shoeColor || 'white';
+    const skin = char.skin || 'fair';
+    const accessory = char.accessory || (isLocal ? this.player.accessory : 'none');
     const skinId = char.skinId || char.outfit || 'default-student';
-    const style = char.style || SKIN_STYLES[skinId] || SKIN_STYLES['default-student'] || { shirt: '#8fd3ff', bottom: '#2f4b9b', accessory: 'none' };
+    const outfitDef = getOutfitDefinition(skinId);
+    const style = outfitDef ? {
+      shirt: outfitDef.shirt,
+      bottom: outfitDef.bottom,
+      accessory: outfitDef.accessory,
+      scarf: outfitDef.scarf
+    } : (char.style || SKIN_STYLES[skinId] || SKIN_STYLES['default-student'] || { shirt: '#8fd3ff', bottom: '#2f4b9b', accessory: 'none' });
 
     const g = new CanvasGraphics(ctx);
     drawCharacter(g, {
@@ -2817,6 +2849,8 @@ class AcademyGame {
         hairColor,
         bagColor,
         shoeColor,
+        skin,
+        accessory,
       },
       style,
       dir: side ? 'side' : dir,
@@ -2983,6 +3017,8 @@ class AcademyGame {
   }
 }
 
-window.addEventListener('DOMContentLoaded', () => {
-  window.academyGame = new AcademyGame();
-});
+if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+  window.addEventListener('DOMContentLoaded', () => {
+    window.academyGame = new AcademyGame();
+  });
+}

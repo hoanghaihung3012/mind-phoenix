@@ -29,9 +29,17 @@ export const TEACHER_STYLE = {
 };
 
 const HAIR_COLORS = shop.hairColors.map((c) => hex(c.color));
-const BAG_COLORS = Object.fromEntries(
-  shop.bagColors.map((c) => [c.id, hex(c.color)]),
-);
+const BAG_COLORS = {
+  red: 0xdc2626,
+  yellow: 0xf59e0b,
+  red_yellow: 0xdc2626,
+  blue: 0x3a7bd5,
+  green: 0x2fa56b,
+  purple: 0x8e5bd0,
+  pink: 0xec4899,
+  orange: 0xf28c28,
+  ...Object.fromEntries(shop.bagColors.map((c) => [c.id, hex(c.color)])),
+};
 const SHOE_COLORS = Object.fromEntries(
   shop.shoeColors.map((c) => [c.id, hex(c.color)]),
 );
@@ -51,11 +59,14 @@ export function drawCharacter(
     ? hex(avatar.skinColor)
     : (avatar.skin === "warm" ? 0xf5c798 : avatar.skin === "tan" ? 0xd89a64 : avatar.skin === "peach" ? 0xffd2b0 : SKIN_TONE);
   const hair = HAIR_COLORS[avatar.hairColor] ?? HAIR_COLORS[0];
-  const bag = BAG_COLORS[avatar.bagColor] ?? 0xe4572e;
+  const isRedYellow = avatar.bagColor === "red_yellow";
+  const bag = isRedYellow ? 0xdc2626 : (BAG_COLORS[avatar.bagColor] ?? 0xdc2626);
+  const bagAccent = isRedYellow ? 0xf59e0b : (avatar.bagColor === "yellow" ? 0xfcd34d : shade(bag, -0.2));
   const shoe = SHOE_COLORS[avatar.shoeColor] ?? 0xffffff;
   const shirt = hex(style.shirt);
   const bottom = hex(style.bottom);
   const acc = style.accessory;
+  const playerAcc = avatar.accessory || "none";
 
   const walking = pose === "walk";
   const cheering = pose === "cheer";
@@ -77,7 +88,7 @@ export function drawCharacter(
 
   if (side) {
     rr(g, -23, -64 + oy, 14, 34, 6, bag, INK, 3);
-    rr(g, -23, -50 + oy, 14, 7, 0, shade(bag, -0.2), null, 0);
+    rr(g, -23, -50 + oy, 14, 7, 0, bagAccent, null, 0);
   }
 
   // Chân
@@ -108,16 +119,31 @@ export function drawCharacter(
       circ(g, 0, -54 + oy, 2.5, 0xb91c1c, null, 0);
     }
   }
+
+  // Phụ kiện cá nhân: ⭐ Huy hiệu Sao Vàng Phú Thọ
+  if (playerAcc === "star_pin" && !back) {
+    if (side) {
+      poly(g, starPoints(5, -46 + oy, 4, 1.8), 0xffd700, 0xb86e00, 1.5);
+    } else {
+      poly(g, starPoints(-8, -46 + oy, 4.5, 2), 0xffd700, 0xb86e00, 1.5);
+    }
+  }
+
   drawOutfit(g, acc, { side, back, oy });
 
   if (acc === "leader" && back) drawCape(g, false, oy);
   if (back) {
     rr(g, -15, -62 + oy, 30, 34, 7, bag, INK, 3);
-    rr(g, -15, -48 + oy, 30, 6, 0, shade(bag, -0.2), null, 0);
-    circ(g, 0, -40 + oy, 3, 0xffffff, INK, 1.5);
+    rr(g, -15, -48 + oy, 30, 7, 0, bagAccent, null, 0);
+    if (isRedYellow) {
+      poly(g, starPoints(0, -37 + oy, 4.5, 2), 0xffd700, 0xb86e00, 1.2);
+    } else {
+      circ(g, 0, -38 + oy, 3, 0xffffff, INK, 1.5);
+    }
   } else if (!side) {
-    line(g, -10, -62 + oy, -12, -36 + oy, bag, 5);
-    line(g, 10, -62 + oy, 12, -36 + oy, bag, 5);
+    const strap = isRedYellow ? 0xf59e0b : bag;
+    line(g, -10, -62 + oy, -12, -36 + oy, strap, 5);
+    line(g, 10, -62 + oy, 12, -36 + oy, strap, 5);
   }
 
   // Tay
@@ -141,10 +167,16 @@ export function drawCharacter(
     circ(g, hx, headY, 21.5, hair, INK, 3);
     drawHairBack(g, avatar.hairStyle, hair, hx, headY, false, true);
   } else {
-    drawFace(g, hx, headY, side, acc === "teacher" || acc === "scholar");
+    const hasGlasses = acc === "teacher" || acc === "scholar" || playerAcc === "glasses";
+    drawFace(g, hx, headY, side, hasGlasses);
     drawHairFront(g, avatar.hairStyle, hair, hx, headY, side);
   }
   drawHeadgear(g, acc, hx, headY, side, back);
+
+  // Phụ kiện cá nhân: 🎗️ Băng đô thể thao
+  if (playerAcc === "headband") {
+    drawHeadband(g, hx, headY, side, back);
+  }
 }
 
 function drawCape(g, side, oy) {
@@ -216,16 +248,95 @@ function drawFace(g, hx, hy, side, glasses) {
   }
 }
 
-function drawHairBack(g, style, color, hx, hy, side, full) {
-  if (style === 2) {
-    if (full) ell(g, hx, hy + 18, 30, 26, color, INK, 3);
-    else ell(g, hx + (side ? -16 : 22), hy + 6, 11, 28, color, INK, 3);
+function drawHeadband(g, hx, hy, side, back) {
+  if (side) {
+    rr(g, hx - 16, hy - 13, 33, 6, 2, 0xdc2626, INK, 2);
+    line(g, hx - 15, hy - 10, hx + 15, hy - 10, 0xffffff, 2);
+    // Vạt nơ vẫy phía sau gáy
+    poly(g, [hx - 16, hy - 12, hx - 24, hy - 6, hx - 21, hy - 2, hx - 16, hy - 9], 0xdc2626, INK, 1.5);
+  } else if (back) {
+    rr(g, hx - 18, hy - 13, 36, 6, 2, 0xdc2626, INK, 2);
+    line(g, hx - 17, hy - 10, hx + 17, hy - 10, 0xffffff, 2);
+    circ(g, hx, hy - 10, 3, 0xdc2626, INK, 1.5);
+  } else {
+    rr(g, hx - 18, hy - 13, 36, 6, 2, 0xdc2626, INK, 2);
+    line(g, hx - 17, hy - 10, hx + 17, hy - 10, 0xffffff, 2);
+    circ(g, hx, hy - 10, 2.5, 0xffffff, null, 0);
   }
-  if (style === 3) {
+}
+
+function drawHairBack(g, style, color, hx, hy, side, full) {
+  // style: 0 = short, 1 = spiky, 2 = bob, 3 = twintail, 4 = ponytail, 5 = curly
+  if (style === 2) {
+    // Tóc bob năng động: lượn vòng ôm gọn hai bên má và gáy, không có nơ hay đuôi ngựa
+    if (full) {
+      ell(g, hx, hy + 12, 36, 24, color, INK, 3);
+    } else if (side) {
+      ell(g, hx - 12, hy + 4, 18, 30, color, INK, 3);
+      poly(g, [hx - 14, hy + 4, hx + 4, hy + 13, hx - 3, hy + 18], color, INK, 2);
+    } else {
+      // Nhìn từ phía trước: 2 lọn bob tròn năng động ôm 2 bên má
+      ell(g, hx - 18, hy + 8, 9, 22, color, INK, 2.5);
+      ell(g, hx + 18, hy + 8, 9, 22, color, INK, 2.5);
+    }
+  } else if (style === 3) {
+    // Hai chùm cột cao (Twintail)
     circ(g, hx - 20, hy - 16, 8.5, color, INK, 3);
     if (!side || full) circ(g, hx + 20, hy - 16, 8.5, color, INK, 3);
+    circ(g, hx - 18, hy - 12, 3, 0xf43f5e, null, 0);
+    if (!side || full) circ(g, hx + 18, hy - 12, 3, 0xf43f5e, null, 0);
+  } else if (style === 4) {
+    // Đuôi ngựa thắt nơ (Ponytail): Đuôi tóc cao buộc bằng chiếc nơ xinh xắn
+    if (full) {
+      // Nhìn sau: Đuôi ngựa rủ xuống và nơ thắt rực rỡ
+      ell(g, hx, hy + 10, 15, 34, color, INK, 3);
+      // Nơ thắt đỏ/hồng ở gốc đuôi ngựa
+      poly(g, [hx, hy - 14, hx - 9, hy - 18, hx - 8, hy - 10], 0xf43f5e, INK, 1.5);
+      poly(g, [hx, hy - 14, hx + 9, hy - 18, hx + 8, hy - 10], 0xf43f5e, INK, 1.5);
+      circ(g, hx, hy - 14, 3.5, 0xf43f5e, INK, 1.5);
+      line(g, hx - 2, hy - 12, hx - 5, hy - 4, 0xf43f5e, 2);
+      line(g, hx + 2, hy - 12, hx + 5, hy - 4, 0xf43f5e, 2);
+    } else if (side) {
+      // Nhìn nghiêng: Đuôi ngựa vung vẩy phía sau cùng nơ
+      ell(g, hx - 24, hy + 4, 13, 30, color, INK, 3);
+      circ(g, hx - 17, hy - 10, 3.5, 0xf43f5e, INK, 1.5);
+      poly(g, [hx - 17, hy - 10, hx - 23, hy - 14, hx - 21, hy - 8], 0xf43f5e, INK, 1.5);
+      line(g, hx - 17, hy - 8, hx - 21, hy - 2, 0xf43f5e, 2);
+    } else {
+      // Nhìn thẳng: Đuôi ngựa thắt nơ vắt sang một bên vai
+      ell(g, hx + 20, hy + 6, 12, 28, color, INK, 3);
+      circ(g, hx + 17, hy - 8, 3.5, 0xf43f5e, INK, 1.5);
+      poly(g, [hx + 17, hy - 8, hx + 23, hy - 12, hx + 22, hy - 6], 0xf43f5e, INK, 1.5);
+      line(g, hx + 17, hy - 6, hx + 21, hy, 0xf43f5e, 2);
+    }
+  } else if (style === 5) {
+    // Tóc xoăn bồng bềnh: Từng múi xoăn tròn bồng bềnh mềm mại
+    if (full) {
+      // Nhìn sau: 5 búi xoăn bồng bềnh phủ sau gáy
+      circ(g, hx - 16, hy + 6, 11, color, INK, 2.5);
+      circ(g, hx + 16, hy + 6, 11, color, INK, 2.5);
+      circ(g, hx - 9, hy + 17, 12, color, INK, 2.5);
+      circ(g, hx + 9, hy + 17, 12, color, INK, 2.5);
+      circ(g, hx, hy + 22, 11, color, INK, 2.5);
+    } else if (side) {
+      // Nhìn nghiêng: 3 cụm tóc xoăn mềm lượn sóng
+      circ(g, hx - 14, hy - 5, 10, color, INK, 2.5);
+      circ(g, hx - 18, hy + 7, 12, color, INK, 2.5);
+      circ(g, hx - 13, hy + 19, 10, color, INK, 2.5);
+      circ(g, hx + 7, hy + 10, 8, color, INK, 2.5);
+    } else {
+      // Nhìn thẳng: Bồng bềnh hai bên má
+      circ(g, hx - 18, hy - 2, 9.5, color, INK, 2.5);
+      circ(g, hx - 21, hy + 9, 11, color, INK, 2.5);
+      circ(g, hx + 18, hy - 2, 9.5, color, INK, 2.5);
+      circ(g, hx + 21, hy + 9, 11, color, INK, 2.5);
+    }
   }
-  if (side && !full) ell(g, hx - 12, hy + 1, 16, 30, color, INK, 3);
+
+  // Tóc nền phía sau đầu cho hướng nhìn nghiêng
+  if (side && !full) {
+    ell(g, hx - 12, hy + 1, 16, 30, color, INK, 3);
+  }
 }
 
 function drawHairFront(g, style, color, hx, hy, side) {
@@ -238,7 +349,9 @@ function drawHairFront(g, style, color, hx, hy, side) {
   g.beginPath();
   g.arc(hx, hy, 21.5, Math.PI, Math.PI * 2, false);
   g.strokePath();
+
   if (style === 1) {
+    // Spiky: Tóc vuốt cá tính
     for (let i = 0; i < 5; i++) {
       const a = Math.PI + 0.35 + i * 0.6;
       const bx = hx + Math.cos(a) * 19;
@@ -258,8 +371,31 @@ function drawHairFront(g, style, color, hx, hy, side) {
         2.5,
       );
     }
+  } else if (style === 5) {
+    // Tóc xoăn bồng bềnh: Mái xoăn bồng bềnh gợn sóng
+    const curlyBumps = side
+      ? [
+          [hx + 1, hy - 9, 8],
+          [hx + 10, hy - 6, 7.5],
+          [hx - 5, hy - 11, 7],
+        ]
+      : [
+          [hx - 13, hy - 9, 8],
+          [hx - 4, hy - 11, 8.5],
+          [hx + 5, hy - 11, 8.5],
+          [hx + 13, hy - 9, 8],
+        ];
+    for (const [x, y, r] of curlyBumps) circ(g, x, y, r, color, null, 0);
+    g.lineStyle(2.5, INK, 1);
+    for (const [x, y, r] of curlyBumps) {
+      g.beginPath();
+      g.arc(x, y, r, 0.1, Math.PI - 0.1, false);
+      g.strokePath();
+    }
+    return;
   }
-  // Tóc mái: vài búi tròn, chỉ viền phần cạnh dưới.
+
+  // Tóc mái thông thường (ngắn, vuốt, bob, ponytail, twintail)
   const bumps = side
     ? [
         [hx + 2, hy - 9, 9],

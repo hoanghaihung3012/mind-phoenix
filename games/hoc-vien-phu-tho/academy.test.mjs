@@ -168,7 +168,7 @@ test('Phu Tho procedural textures and character/pet art render flawlessly', asyn
   class MockContext {
     fillStyle = ''; strokeStyle = ''; lineWidth = 1; lineCap = ''; lineJoin = '';
     beginPath() {} moveTo() {} lineTo() {} closePath() {} fill() {} stroke() {}
-    fillRect() {} strokeRect() {} arc() {} ellipse() {} roundRect() {}
+    fillRect() {} strokeRect() {} arc() {} arcTo() {} ellipse() {} roundRect() {}
     clearRect() {} save() {} restore() {} translate() {} rotate() {} scale() {}
     drawImage() {}
   }
@@ -645,6 +645,129 @@ test('BasketballMinigame physics handles swish goal, rim collision, and score ca
   assert.equal(game.baskets, 1, 'Baskets count should increment');
   assert.equal(game.points, 3, 'Untouched shot should award swish 3 points');
   assert.equal(game.streak, 1, 'Streak should increment');
+
+  // Verify ball continues falling after scoring and resets to ready
+  assert.ok(game.ball.vy > 0, 'Ball should maintain downward velocity through net');
+  assert.equal(game.ball.state, 'scored');
+
+  // Simulate falling through net to the floor (dt = 0.5s)
+  game.update(0.5);
+  assert.ok(game.ball.y > game.hoop.rimY + 50, 'Ball drops down through the hoop and net');
+});
+
+test('Customization handles red, yellow, and red-yellow backpack colors with accurate hex values', async () => {
+  const { CUSTOMIZATION_OPTIONS } = await import('./academy.mjs');
+  const redBag = CUSTOMIZATION_OPTIONS.bagColors.find(b => b.id === 'red');
+  const yellowBag = CUSTOMIZATION_OPTIONS.bagColors.find(b => b.id === 'yellow');
+  const redYellowBag = CUSTOMIZATION_OPTIONS.bagColors.find(b => b.id === 'red_yellow');
+
+  assert.ok(redBag, 'Red bag color option exists');
+  assert.equal(redBag.color, '#dc2626', 'Red bag has correct primary red hex');
+
+  assert.ok(yellowBag, 'Yellow bag color option exists');
+  assert.equal(yellowBag.color, '#f59e0b', 'Yellow bag has correct golden yellow hex');
+
+  assert.ok(redYellowBag, 'Red-Yellow bag color option exists');
+});
+
+test('Customization and characterArt support all 6 hairstyles including bob, ponytail, and curly', async () => {
+  const { HAIR_STYLE_MAP } = await import('./game.js');
+  const { drawCharacter } = await import('./art/characterArt.js');
+  const { CanvasGraphics } = await import('./art/draw.js');
+
+  assert.equal(HAIR_STYLE_MAP.short, 0);
+  assert.equal(HAIR_STYLE_MAP.spiky, 1);
+  assert.equal(HAIR_STYLE_MAP.bob, 2);
+  assert.equal(HAIR_STYLE_MAP.twintail, 3);
+  assert.equal(HAIR_STYLE_MAP.ponytail, 4);
+  assert.equal(HAIR_STYLE_MAP.curly, 5);
+
+  assert.notEqual(HAIR_STYLE_MAP.bob, HAIR_STYLE_MAP.ponytail, 'Bob and ponytail must have different styles');
+  assert.notEqual(HAIR_STYLE_MAP.curly, HAIR_STYLE_MAP.short, 'Curly must have its own distinct style');
+
+  // Verify all hairstyles render cleanly in characterArt across down/side/up
+  const mockCtx = {
+    save: () => {},
+    restore: () => {},
+    beginPath: () => {},
+    closePath: () => {},
+    moveTo: () => {},
+    lineTo: () => {},
+    arc: () => {},
+    arcTo: () => {},
+    ellipse: () => {},
+    fill: () => {},
+    stroke: () => {},
+    fillRect: () => {},
+    strokeRect: () => {},
+    clearRect: () => {},
+    fillStyle: '#000',
+    strokeStyle: '#000',
+    lineWidth: 1
+  };
+  const g = new CanvasGraphics(mockCtx);
+
+  [0, 1, 2, 3, 4, 5].forEach(hairStyle => {
+    ['down', 'side', 'up'].forEach(dir => {
+      drawCharacter(g, {
+        avatar: {
+          character: 'girl',
+          hairStyle,
+          hairColor: 0,
+          bagColor: 'yellow',
+          shoeColor: 'white',
+          skin: 'fair',
+          accessory: 'star_pin'
+        },
+        style: { shirt: '#ffffff', bottom: '#2f4b9b', accessory: 'none' },
+        dir
+      });
+    });
+  });
+});
+
+test('Player accessories (star_pin, glasses, headband) render properly on character in all views', async () => {
+  const { drawCharacter } = await import('./art/characterArt.js');
+  const { CanvasGraphics } = await import('./art/draw.js');
+
+  const mockCtx = {
+    save: () => {},
+    restore: () => {},
+    beginPath: () => {},
+    closePath: () => {},
+    moveTo: () => {},
+    lineTo: () => {},
+    arc: () => {},
+    arcTo: () => {},
+    ellipse: () => {},
+    fill: () => {},
+    stroke: () => {},
+    fillRect: () => {},
+    strokeRect: () => {},
+    clearRect: () => {},
+    fillStyle: '#000',
+    strokeStyle: '#000',
+    lineWidth: 1
+  };
+  const g = new CanvasGraphics(mockCtx);
+
+  ['star_pin', 'glasses', 'headband', 'none'].forEach(accessory => {
+    ['down', 'side', 'up'].forEach(dir => {
+      drawCharacter(g, {
+        avatar: {
+          character: 'boy',
+          hairStyle: 4,
+          hairColor: 1,
+          bagColor: 'red_yellow',
+          shoeColor: 'white',
+          skin: 'warm',
+          accessory
+        },
+        style: { shirt: '#ffffff', bottom: '#2f4b9b', accessory: 'none' },
+        dir
+      });
+    });
+  });
 });
 
 
